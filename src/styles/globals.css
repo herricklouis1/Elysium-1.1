@@ -2,10 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colors as RGB channels so Tailwind opacity modifiers keep working. */
+:root {
+  --page: 249 250 251;
+  --surface: 255 255 255;
+  --subtle: 241 245 249;
+  --subtle-strong: 226 232 240;
+  --ink: 15 23 42;
+  --muted: 100 116 139;
+  --line: 226 232 240;
+  --brand: 0 51 102;
+  --chart-brand: #003366;
+  --gain: #16a34a;
+  --loss: #dc2626;
+  color-scheme: light;
+}
+
+.dark {
+  --page: 11 17 29;
+  --surface: 20 28 43;
+  --subtle: 30 41 59;
+  --subtle-strong: 51 65 85;
+  --ink: 226 232 240;
+  --muted: 148 163 184;
+  --line: 51 65 85;
+  --brand: 125 178 234;
+  --chart-brand: #6ea8ff;
+  --gain: #4ade80;
+  --loss: #f87171;
+  color-scheme: dark;
+}
+
 html, body, #__next {
   height: 100%;
 }
 
 body {
-  @apply bg-gray-50 text-slate-800;
+  @apply bg-page text-ink;
 }
+
+@layer base {
+  *, ::before, ::after {
+    border-color: rgb(var(--line));
+  }
+}
+
+/* Gain/loss colors stay readable on dark surfaces. */
+.text-green-600 { color: var(--gain); }
+.text-red-600 { color: var(--loss); }

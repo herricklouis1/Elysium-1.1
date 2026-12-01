@@ -15,20 +15,20 @@ export default function About() {
       </Head>
       <div className="max-w-3xl space-y-6">
         <h1 className="text-2xl font-bold">About Elysium</h1>
-        <p className="text-slate-600">
+        <p className="text-muted">
           Elysium is a prototype investment dashboard built with Next.js, TypeScript and Tailwind CSS. It is a foundation for
           brokerage dashboards, wealth-management tools and portfolio trackers, with clean, neutral UI patterns and
           composable components.
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
           {FEATURES.map((f) => (
-            <div key={f.title} className="bg-white rounded-lg shadow p-4">
+            <div key={f.title} className="bg-surface rounded-lg shadow p-4">
               <h2 className="font-semibold">{f.title}</h2>
-              <p className="mt-1 text-sm text-slate-600">{f.body}</p>
+              <p className="mt-1 text-sm text-muted">{f.body}</p>
             </div>
           ))}
         </div>
-        <p className="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+        <p className="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
           All figures shown are demo data. Nothing here is investment advice.
         </p>
         <Link href="/dashboard" className="inline-block rounded bg-fidelity px-4 py-2 text-white hover:opacity-90">

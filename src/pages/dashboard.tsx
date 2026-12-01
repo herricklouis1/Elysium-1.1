@@ -4,6 +4,7 @@ import HoldingsTable from '../components/HoldingsTable'
 import PerformanceChart from '../components/PerformanceChart'
 import SummaryCards from '../components/SummaryCards'
 import TransactionsTable from '../components/TransactionsTable'
+import Watchlist from '../components/Watchlist'
 import { Card, ErrorState, Skeleton } from '../components/ui'
 import { useFetch } from '../lib/useFetch'
 import type { Portfolio, Transaction } from '../lib/types'
@@ -21,7 +22,7 @@ export default function Dashboard() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold">Dashboard</h1>
-          <p className="text-sm text-slate-500">Individual brokerage account · demo data</p>
+          <p className="text-sm text-muted">Individual brokerage account · demo data</p>
         </div>
 
         {portfolio.error && <ErrorState message={`Couldn't load your portfolio: ${portfolio.error}`} onRetry={portfolio.retry} />}
@@ -37,7 +38,8 @@ export default function Dashboard() {
           </Card>
         </div>
 
-        <Card title="Holdings">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card title="Holdings" className="lg:col-span-2">
           {p ? (
             <HoldingsTable holdings={p.holdings} />
           ) : (
@@ -48,6 +50,10 @@ export default function Dashboard() {
             </div>
           )}
         </Card>
+        <Card title="Watchlist">
+          <Watchlist />
+        </Card>
+        </div>
 
         <Card title="Recent activity">
           {txns.error ? (

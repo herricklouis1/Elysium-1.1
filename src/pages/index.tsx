@@ -30,15 +30,17 @@ export default function Home() {
           <h2 className="text-xl font-semibold mb-4">Market Snapshot</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {MARKET.map((m) => (
-              <StockCard key={m.symbol} {...m} />
+              <Link key={m.symbol} href={`/stocks/${m.symbol}`} className="block rounded-lg focus:outline-none focus:ring-2 focus:ring-fidelity">
+                <StockCard {...m} />
+              </Link>
             ))}
           </div>
         </div>
 
-        <aside className="bg-white shadow rounded-lg p-4 h-full">
+        <aside className="bg-surface shadow rounded-lg p-4 h-full">
           <h3 className="font-semibold">Account Summary</h3>
           <div className="mt-4">
-            <div className="text-sm text-slate-500">Total balance</div>
+            <div className="text-sm text-muted">Total balance</div>
             <div className="text-2xl font-bold">{formatCurrency(summary.totalValue)}</div>
             <div className={`mt-2 text-sm ${changeColor(summary.dayChangePct)}`}>{formatPercent(summary.dayChangePct)} today</div>
           </div>

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import type { Holding } from '../lib/types'
 import { changeColor, formatCurrency, formatPercent, formatSignedCurrency } from '../lib/format'
@@ -38,7 +39,7 @@ export default function HoldingsTable({ holdings }: { holdings: Holding[] }) {
     return (
       <th scope="col" className={`py-2 px-3 font-medium ${align}`} aria-sort={activeSort ? (desc ? 'descending' : 'ascending') : 'none'}>
         <button
-          className="hover:text-slate-900"
+          className="hover:text-ink"
           onClick={() => {
             if (activeSort) setDesc(!desc)
             else {
@@ -57,7 +58,7 @@ export default function HoldingsTable({ holdings }: { holdings: Holding[] }) {
   return (
     <div className="overflow-x-auto -mx-5">
       <table className="min-w-full text-sm">
-        <thead className="text-slate-500 border-b">
+        <thead className="text-muted border-b">
           <tr>
             {header('symbol', 'Symbol', 'text-left')}
             <th scope="col" className="py-2 px-3 font-medium text-right">Shares</th>
@@ -69,10 +70,12 @@ export default function HoldingsTable({ holdings }: { holdings: Holding[] }) {
         </thead>
         <tbody className="divide-y">
           {rows.map((r) => (
-            <tr key={r.symbol} className="hover:bg-slate-50">
+            <tr key={r.symbol} className="hover:bg-subtle">
               <td className="py-2 px-3">
-                <div className="font-semibold">{r.symbol}</div>
-                <div className="text-xs text-slate-500">{r.name}</div>
+                <Link href={`/stocks/${r.symbol}`} className="font-semibold text-brand hover:underline">
+                  {r.symbol}
+                </Link>
+                <div className="text-xs text-muted">{r.name}</div>
               </td>
               <td className="py-2 px-3 text-right tabular-nums">{r.shares}</td>
               <td className="py-2 px-3 text-right tabular-nums">{formatCurrency(r.price)}</td>

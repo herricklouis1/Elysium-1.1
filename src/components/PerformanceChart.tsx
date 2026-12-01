@@ -23,7 +23,7 @@ export default function PerformanceChart({ data }: { data: PerformancePoint[] })
     return data.slice(-days)
   }, [data, range])
 
-  if (points.length < 2) return <p className="text-sm text-slate-500">Not enough data to chart.</p>
+  if (points.length < 2) return <p className="text-sm text-muted">Not enough data to chart.</p>
 
   const values = points.map((p) => p.value)
   const min = Math.min(...values)
@@ -53,7 +53,7 @@ export default function PerformanceChart({ data }: { data: PerformancePoint[] })
       <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
         <div>
           <div className="text-2xl font-bold tabular-nums">{formatCurrency(active.value)}</div>
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-muted">
             {formatDate(active.date)} ·{' '}
             <span className={changeColor(change)}>
               {formatPercent((change / first) * 100)} over {range}
@@ -66,7 +66,7 @@ export default function PerformanceChart({ data }: { data: PerformancePoint[] })
               key={r.key}
               onClick={() => setRange(r.key)}
               aria-pressed={range === r.key}
-              className={`px-3 py-1 ${range === r.key ? 'bg-fidelity text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}
+              className={`px-3 py-1 ${range === r.key ? 'bg-fidelity text-white' : 'bg-surface text-muted hover:bg-subtle'}`}
             >
               {r.key}
             </button>
@@ -91,7 +91,7 @@ export default function PerformanceChart({ data }: { data: PerformancePoint[] })
         <path d={area} fill="url(#perfFill)" />
         <path d={line} fill="none" stroke={stroke} strokeWidth="2" vectorEffect="non-scaling-stroke" />
         {hover !== null && (
-          <line x1={x(hover)} x2={x(hover)} y1={0} y2={H} stroke="#94a3b8" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+          <line x1={x(hover)} x2={x(hover)} y1={0} y2={H} stroke="rgb(var(--muted))" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
         )}
       </svg>
     </div>

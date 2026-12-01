@@ -23,12 +23,12 @@ export default function Login() {
       <Head>
         <title>Sign in · Elysium Finance</title>
       </Head>
-      <div className="max-w-sm mx-auto mt-8 bg-white rounded-lg shadow p-6">
+      <div className="max-w-sm mx-auto mt-8 bg-surface rounded-lg shadow p-6">
         <h1 className="text-xl font-bold">Sign in</h1>
-        <p className="mt-1 text-sm text-slate-500">Demo only: no account is needed and nothing is sent anywhere.</p>
+        <p className="mt-1 text-sm text-muted">Demo only: no account is needed and nothing is sent anywhere.</p>
         <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
           <label className="block text-sm">
-            <span className="text-slate-700">Email</span>
+            <span className="text-ink">Email</span>
             <input
               type="email"
               autoComplete="email"
@@ -38,7 +38,7 @@ export default function Login() {
             />
           </label>
           <label className="block text-sm">
-            <span className="text-slate-700">Password</span>
+            <span className="text-ink">Password</span>
             <input
               type="password"
               autoComplete="current-password"

@@ -18,14 +18,14 @@ export default function SummaryCards({ summary }: { summary?: PortfolioSummary }
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {summary
         ? items(summary).map((it) => (
-            <div key={it.label} className="bg-white rounded-lg shadow p-5">
-              <div className="text-sm text-slate-500">{it.label}</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">{it.value}</div>
+            <div key={it.label} className="bg-surface rounded-lg shadow p-5">
+              <div className="text-sm text-muted">{it.label}</div>
+              <div className="mt-1 text-2xl font-bold text-ink">{it.value}</div>
               {it.sub && <div className={`mt-1 text-sm font-medium ${it.subColor}`}>{it.sub}</div>}
             </div>
           ))
         : Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="bg-white rounded-lg shadow p-5">
+            <div key={i} className="bg-surface rounded-lg shadow p-5">
               <Skeleton className="h-4 w-24" />
               <Skeleton className="mt-3 h-7 w-32" />
             </div>

@@ -7,3 +7,21 @@ To run the project locally, clone the repository, install dependencies using npm
 Elysium’s long-term vision is to serve as a strong frontend base for financial products such as brokerage dashboards, wealth management platforms, portfolio tracking tools, and analytics-focused web applications. Planned enhancements include dashboard summary cards, portfolio allocation and performance charts, holdings and transaction tables, loading and empty states, optional authentication, and a progression from mock data to real APIs or databases. The design philosophy centers on clean and neutral UI patterns inspired by institutional finance platforms, composable components over rigid page structures, and developer-friendly defaults that reduce friction while scaling. 
 
 A live deployment of the project is available at https://elysium-1-1.vercel.app, currently reflecting the initial scaffold and layout foundation. This repository is under active development, with future updates focused on expanding functionality while maintaining simplicity and clarity at the core.
+
+## What's included
+
+- **Dashboard** (`/dashboard`): balance and gain/loss cards, performance chart (1M/3M/6M), allocation donut, sortable holdings, watchlist and filterable activity, with loading, empty and error states.
+- **Stock pages** (`/stocks/AAPL` etc.): price history, key stats, your position, and an add-to-watchlist button. The watchlist is saved in the browser.
+- **Dark mode**: toggle in the header; follows the system setting until you choose.
+- **Mock API**: `/api/portfolio` and `/api/transactions`, backed by `src/lib/mockData.ts`. Replace that file's functions to connect real data.
+
+All figures are demo data.
+
+## Scripts
+
+```bash
+npm run dev     # start the dev server on http://localhost:3000
+npm test        # run unit tests (Vitest)
+npm run lint    # ESLint
+npm run build   # production build
+```

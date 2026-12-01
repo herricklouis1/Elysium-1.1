@@ -3,7 +3,7 @@ import { formatCurrency } from '../lib/format'
 import { marketValue } from '../lib/mockData'
 
 const COLORS: Record<AssetClass | 'Cash', string> = {
-  'US Stocks': '#003366',
+  'US Stocks': 'var(--chart-brand)',
   International: '#2f7fd1',
   Bonds: '#3aa58a',
   'Real Estate': '#d08a2c',
@@ -29,7 +29,7 @@ export default function AllocationChart({ holdings, cash }: { holdings: Holding[
   return (
     <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-6">
       <svg viewBox="0 0 160 160" className="w-40 h-40 shrink-0 -rotate-90" role="img" aria-label="Asset allocation donut chart">
-        <circle cx="80" cy="80" r={r} fill="none" stroke="#e2e8f0" strokeWidth="24" />
+        <circle cx="80" cy="80" r={r} fill="none" stroke="rgb(var(--subtle-strong))" strokeWidth="24" />
         {slices.map((s) => {
           const len = (s.pct / 100) * c
           const el = (
@@ -58,7 +58,7 @@ export default function AllocationChart({ holdings, cash }: { holdings: Holding[
               <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: COLORS[s.label] }} aria-hidden="true" />
               {s.label}
             </span>
-            <span className="text-slate-500 tabular-nums whitespace-nowrap">
+            <span className="text-muted tabular-nums whitespace-nowrap">
               {s.pct.toFixed(1)}% · {formatCurrency(s.value)}
             </span>
           </li>

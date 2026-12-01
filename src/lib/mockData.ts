@@ -52,8 +52,8 @@ export function computeSummary(list: Holding[] = holdings, cashBalance: number =
 }
 
 // Deterministic pseudo-random series so server and client render the same chart.
-export function performanceSeries(endValue: number, days = 180, endDate = '2026-12-01'): PerformancePoint[] {
-  let seed = 42
+export function performanceSeries(endValue: number, days = 180, endDate = '2026-12-01', seedInit = 42): PerformancePoint[] {
+  let seed = seedInit
   const rand = () => {
     seed = (seed * 16807) % 2147483647
     return (seed - 1) / 2147483646
@@ -70,6 +70,46 @@ export function performanceSeries(endValue: number, days = 180, endDate = '2026-
     d.setUTCDate(end.getUTCDate() - (days - 1 - i))
     return { date: d.toISOString().slice(0, 10), value: Math.round(value * 100) / 100 }
   })
+}
+
+export type Quote = {
+  symbol: string
+  name: string
+  price: number
+  dayChangePct: number
+  sector: string
+  marketCap: string
+  peRatio: number | null
+  dividendYield: number | null
+  description: string
+}
+
+// Market universe: every held symbol plus a few extras for the watchlist.
+export const quotes: Quote[] = [
+  { symbol: 'AAPL', name: 'Apple Inc.', price: 178.34, dayChangePct: 1.12, sector: 'Technology', marketCap: '$2.8T', peRatio: 29.1, dividendYield: 0.55, description: 'Designs consumer electronics, software and services, including iPhone, Mac and its services platform.' },
+  { symbol: 'MSFT', name: 'Microsoft Corp.', price: 372.5, dayChangePct: 0.64, sector: 'Technology', marketCap: '$2.8T', peRatio: 35.4, dividendYield: 0.8, description: 'Develops software, cloud infrastructure and devices, including Windows, Office and Azure.' },
+  { symbol: 'GOOG', name: 'Alphabet Inc.', price: 130.22, dayChangePct: -0.45, sector: 'Communication Services', marketCap: '$1.6T', peRatio: 24.8, dividendYield: null, description: 'Parent of Google, operating search, advertising, YouTube, Android and cloud services.' },
+  { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 99.88, dayChangePct: 0.32, sector: 'Consumer Discretionary', marketCap: '$1.0T', peRatio: 58.2, dividendYield: null, description: 'Operates e-commerce marketplaces, logistics and the AWS cloud platform.' },
+  { symbol: 'NVDA', name: 'NVIDIA Corp.', price: 467.65, dayChangePct: 2.08, sector: 'Technology', marketCap: '$1.2T', peRatio: 61.3, dividendYield: 0.03, description: 'Designs GPUs and accelerated computing platforms for gaming, data centers and AI.' },
+  { symbol: 'TSLA', name: 'Tesla Inc.', price: 234.3, dayChangePct: -1.37, sector: 'Consumer Discretionary', marketCap: '$745B', peRatio: 66.9, dividendYield: null, description: 'Manufactures electric vehicles, batteries and energy storage systems.' },
+  { symbol: 'JPM', name: 'JPMorgan Chase & Co.', price: 156.12, dayChangePct: 0.21, sector: 'Financials', marketCap: '$450B', peRatio: 9.6, dividendYield: 2.7, description: 'Provides consumer and commercial banking, investment banking and asset management.' },
+  { symbol: 'VXUS', name: 'Total Intl Stock ETF', price: 57.9, dayChangePct: -0.18, sector: 'ETF · International equity', marketCap: '$70B AUM', peRatio: null, dividendYield: 3.1, description: 'Broad index fund tracking stocks in developed and emerging markets outside the US.' },
+  { symbol: 'BND', name: 'Total Bond Market ETF', price: 72.15, dayChangePct: 0.05, sector: 'ETF · US bonds', marketCap: '$100B AUM', peRatio: null, dividendYield: 3.4, description: 'Index fund tracking the investment-grade US bond market.' },
+  { symbol: 'VNQ', name: 'Real Estate ETF', price: 84.4, dayChangePct: -0.71, sector: 'ETF · Real estate', marketCap: '$32B AUM', peRatio: null, dividendYield: 4.0, description: 'Index fund tracking US real estate investment trusts (REITs).' },
+]
+
+export function getQuote(symbol: string): Quote | undefined {
+  return quotes.find((q) => q.symbol === symbol.toUpperCase())
+}
+
+function symbolSeed(symbol: string): number {
+  let h = 7
+  for (const ch of symbol) h = (h * 31 + ch.charCodeAt(0)) % 2147483647
+  return h || 1
+}
+
+export function priceHistory(symbol: string, price: number): PerformancePoint[] {
+  return performanceSeries(price, 180, '2026-12-01', symbolSeed(symbol))
 }
 
 export function getPortfolio(): Portfolio {

@@ -24,5 +24,5 @@ export function formatDate(iso: string): string {
 export function changeColor(n: number): string {
   if (n > 0) return 'text-green-600'
   if (n < 0) return 'text-red-600'
-  return 'text-slate-500'
+  return 'text-muted'
 }
