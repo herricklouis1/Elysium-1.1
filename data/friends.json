@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "alex",
+    "name": "Alex",
+    "emoji": "📈",
+    "bio": "Index funds and chill. Trying to hit 100k before 30.",
+    "interests": ["Investing", "Personal Finance"],
+    "follows": ["benfelixcsi", "andreijikh", "grahamstephan", "humphrey"],
+    "picks": []
+  },
+  {
+    "slug": "jordan",
+    "name": "Jordan",
+    "emoji": "💸",
+    "bio": "Paying off my student loans one budget at a time.",
+    "interests": ["Debt & Budgeting", "Personal Finance"],
+    "follows": ["calebhammer", "theramseyshow", "humphrey"],
+    "picks": []
+  },
+  {
+    "slug": "sam",
+    "name": "Sam",
+    "emoji": "🏦",
+    "bio": "Markets nerd. Reads the WSJ for fun.",
+    "interests": ["News", "Markets"],
+    "follows": ["wsj", "financialtimes", "cnbc", "pboyle", "meetkevin"],
+    "picks": []
+  },
+  {
+    "slug": "taylor",
+    "name": "Taylor",
+    "emoji": "🚀",
+    "bio": "Building a business. Hormozi on repeat.",
+    "interests": ["Wealth Building"],
+    "follows": ["alexhormozi", "marktilbury", "minoritymindset", "jungernaut"],
+    "picks": []
+  }
+]
