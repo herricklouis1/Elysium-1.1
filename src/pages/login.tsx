@@ -19,10 +19,12 @@ export default function Login() {
     router.push(next)
   }
 
+  // /login?demo=1 signs straight in with the demo account
   useEffect(() => {
-    if (router.isReady && router.query.demo === '1') finish('Alex', 'demo@elysium.app')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router.isReady])
+    if (!router.isReady || router.query.demo !== '1') return
+    signIn({ name: 'Alex', email: 'demo@elysium.app' })
+    router.replace(next)
+  }, [router, signIn, next])
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()

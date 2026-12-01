@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Seo from '@/components/Seo'
 
 const STACK = [
-  ['Next.js 14', 'Pages Router, API routes and static generation'],
+  ['Next.js 16', 'Pages Router, API routes and static generation'],
   ['TypeScript', 'Strictly typed data models and components'],
   ['Tailwind CSS', 'Utility-first styling with a small design system'],
   ['SVG charts', 'Hand-built, dependency-free performance and allocation charts'],

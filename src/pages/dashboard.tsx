@@ -22,7 +22,6 @@ export default function Dashboard() {
   useEffect(() => {
     if (!user) return
     let cancelled = false
-    setError(null)
     fetch('/api/portfolio')
       .then((r) => {
         if (!r.ok) throw new Error(`Request failed (${r.status})`)

@@ -1,6 +1,6 @@
 # Elysium-1.1
 
-Elysium is a portfolio dashboard prototype built with **Next.js 14 (Pages Router), TypeScript and Tailwind CSS**. It shows how a brokerage-style web app can present balances, performance, allocation, holdings and activity in a clean, readable way.
+Elysium is a portfolio dashboard prototype built with **Next.js 16 (Pages Router), React 19, TypeScript and Tailwind CSS**. It shows how a brokerage-style web app can present balances, performance, allocation, holdings and activity in a clean, readable way.
 
 Live: https://elysium-1-1.vercel.app
 
@@ -30,6 +30,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run typecheck
+npm run lint
 ```
 
 ## Project structure

@@ -11,7 +11,7 @@ export default function AllocationChart({ data }: { data: Slice[] }) {
   const r = 80
   const stroke = 28
   const c = 2 * Math.PI * r
-  let offset = 0
+  const offsets = data.map((_, i) => data.slice(0, i).reduce((a, d) => a + (d.pct / 100) * c, 0))
   const active = hover !== null ? data[hover] : null
   const total = data.reduce((a, d) => a + d.value, 0)
 
@@ -21,7 +21,7 @@ export default function AllocationChart({ data }: { data: Slice[] }) {
         <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
           {data.map((d, i) => {
             const len = (d.pct / 100) * c
-            const el = (
+            return (
               <circle
                 key={d.label}
                 cx={size / 2}
@@ -31,14 +31,12 @@ export default function AllocationChart({ data }: { data: Slice[] }) {
                 stroke={SLICE_COLORS[i % SLICE_COLORS.length]}
                 strokeWidth={hover === i ? stroke + 6 : stroke}
                 strokeDasharray={`${len} ${c - len}`}
-                strokeDashoffset={-offset}
+                strokeDashoffset={-offsets[i]}
                 onMouseEnter={() => setHover(i)}
                 onMouseLeave={() => setHover(null)}
                 className="cursor-pointer transition-all"
               />
             )
-            offset += len
-            return el
           })}
         </g>
         <text x="50%" y="46%" textAnchor="middle" className="fill-slate-500 text-[11px]">
