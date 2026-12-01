@@ -1,9 +1,46 @@
 # Elysium-1.1
 
-Elysium is a modern Next.js, TypeScript, and Tailwind CSS project scaffold created to prototype a Fidelity-style financial web application. It is designed as a clean, scalable foundation for building professional investment dashboards, portfolio analytics, and account management interfaces with an institutional, production-ready feel. The project emphasizes structure, clarity, and extensibility rather than opinionated business logic, making it well suited for fintech MVPs, demos, internal tools, or future full-scale applications. Elysium ships with a fully configured Next.js environment, TypeScript for safety and maintainability, Tailwind CSS for rapid UI development, and a deployment-ready setup that works seamlessly with platforms like Vercel. The repository currently includes example pages such as a home view, a dashboard view, and a sample API route to demonstrate application structure and routing patterns. 
+Elysium is a portfolio dashboard prototype built with **Next.js 16 (Pages Router), React 19, TypeScript and Tailwind CSS**. It shows how a brokerage-style web app can present balances, performance, allocation, holdings and activity in a clean, readable way.
 
-To run the project locally, clone the repository, install dependencies using npm install, and start the development server with npm run dev, then open http://localhost:3000 in your browser. The development server supports hot reloading, allowing changes to appear instantly during development. The project is structured to remain intentionally minimal at this stage, providing flexibility for future additions such as global layouts, reusable UI components, dashboard widgets, charts, authentication, and data layers. 
+Live: https://elysium-1-1.vercel.app
 
-Elysium’s long-term vision is to serve as a strong frontend base for financial products such as brokerage dashboards, wealth management platforms, portfolio tracking tools, and analytics-focused web applications. Planned enhancements include dashboard summary cards, portfolio allocation and performance charts, holdings and transaction tables, loading and empty states, optional authentication, and a progression from mock data to real APIs or databases. The design philosophy centers on clean and neutral UI patterns inspired by institutional finance platforms, composable components over rigid page structures, and developer-friendly defaults that reduce friction while scaling. 
+> All account data, prices and transactions are fictional demo data. Nothing here is investment advice.
 
-A live deployment of the project is available at https://elysium-1-1.vercel.app, currently reflecting the initial scaffold and layout foundation. This repository is under active development, with future updates focused on expanding functionality while maintaining simplicity and clarity at the core.
+## Features
+
+- **Home**: hero, market snapshot (indices and featured stocks), feature overview
+- **Dashboard** (sign-in required, demo auth):
+  - Summary cards: total value, invested, total gain/loss, cash
+  - Interactive performance chart with 1M / 3M / 6M / 1Y ranges and hover tooltip
+  - Asset allocation donut chart
+  - Sortable, filterable holdings table
+  - Watchlist
+  - Transaction history with type filters and pagination
+  - Loading skeletons, empty states and error states
+- **Markets**: indices and a searchable "biggest movers" table
+- **About**, **Sign in** (demo: any email plus a 6+ character password, or "Continue with demo account") and a custom **404**
+- Responsive from phone to desktop, with a mobile nav menu
+- API routes: `/api/portfolio`, `/api/quotes`, `/api/hello`
+- Charts are hand-built SVG, so there are no chart-library dependencies
+
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run typecheck
+npm run lint
+```
+
+## Project structure
+
+```
+src/
+  components/   UI building blocks (Header, Footer, StatCard, charts, tables…)
+  lib/          types, mock data (data.ts), formatting helpers, demo auth
+  pages/        routes + api/
+  styles/       Tailwind globals and component classes
+```
+
+To switch to real data, replace `getPortfolio()` in `src/lib/data.ts` (or the `/api/portfolio` handler) with calls to your data source. The UI consumes the `Portfolio` type in `src/lib/types.ts`. Replace `src/lib/auth.tsx` with a real auth provider before handling real users.
